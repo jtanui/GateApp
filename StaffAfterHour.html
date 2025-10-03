@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- Mirrored from designing-world.com/affan-1.6.0/form-input.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 08 Aug 2023 12:11:14 GMT -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+  <meta name="theme-color" content="#0134d4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <!-- Title -->
+  <title>ICIPE</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="img/core-img/favicon.ico">
+  <link rel="apple-touch-icon" href="img/icons/icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="img/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="167x167" href="img/icons/icon-167x167.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/icons/icon-180x180.png">
+
+  <!-- Style CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/select2.min.css">
+  <link rel="stylesheet" href="css/picker.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-timepicker/1.13.18/jquery.timepicker.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" type="text/css" href="https://common.olemiss.edu/_js/sweet-alert/sweet-alert.css">
+
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <style>
+    .invalid {
+      border: 2px solid red;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner-grow text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Internet Connection Status -->
+  <div class="internet-connection-status" id="internetStatus"></div>
+
+  <!-- Dark mode switching -->
+  <div class="dark-mode-switching">
+    <div class="d-flex w-100 h-100 align-items-center justify-content-center">
+      <div class="dark-mode-text text-center">
+        <i class="bi bi-moon"></i>
+        <p class="mb-0">Switching to dark mode</p>
+      </div>
+      <div class="light-mode-text text-center">
+        <i class="bi bi-brightness-high"></i>
+        <p class="mb-0">Switching to light mode</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RTL mode switching -->
+  <div class="rtl-mode-switching">
+    <div class="d-flex w-100 h-100 align-items-center justify-content-center">
+      <div class="rtl-mode-text text-center">
+        <i class="bi bi-text-right"></i>
+        <p class="mb-0">Switching to RTL mode</p>
+      </div>
+      <div class="ltr-mode-text text-center">
+        <i class="bi bi-text-left"></i>
+        <p class="mb-0">Switching to default mode</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setting Popup Overlay -->
+  <div id="setting-popup-overlay"></div>
+
+  <!-- Setting Popup Card -->
+  <div class="card setting-popup-card shadow-lg" id="settingCard">
+    <div class="card-body">
+      <div class="container">
+        <div class="setting-heading d-flex align-items-center justify-content-between mb-3">
+          <p class="mb-0">Settings</p>
+          <div class="btn-close" id="settingCardClose"></div>
+        </div>
+
+        <div class="single-setting-panel">
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="availabilityStatus" checked>
+            <label class="form-check-label" for="availabilityStatus">Availability status</label>
+          </div>
+        </div>
+
+        <div class="single-setting-panel">
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="sendMeNotifications" checked>
+            <label class="form-check-label" for="sendMeNotifications">Send me notifications</label>
+          </div>
+        </div>
+
+        <div class="single-setting-panel">
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="darkSwitch">
+            <label class="form-check-label" for="darkSwitch">Dark mode</label>
+          </div>
+        </div>
+
+        <div class="single-setting-panel">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="rtlSwitch">
+            <label class="form-check-label" for="rtlSwitch">RTL mode</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Area -->
+  <div class="header-area" id="headerArea">
+		<div class="container">
+			<!-- Header Content -->
+			<div class="header-content position-relative d-flex align-items-center justify-content-between">
+				<!-- Back Button id="settingTriggerBtn"-->
+				<div class="setting-wrapper">
+					<div class="btn">
+						<a href="index.html"><i class="bi bi-house"></i></a>
+						<span></span>
+					</div>
+				</div>
+				<!-- Page Title -->
+				<div class="page-heading">
+					<h6 class="mb-0">Staff After Hour/Holidays/Weekends</h6>
+				</div>
+				<!-- Settings id="settingTriggerBtn"-->
+				<div class="setting-wrapper">
+					<div class="btn">
+						<i class="bi bi-box-arrow-left"></i>
+						<span></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+  <div class="page-content-wrapper py-3">
+    <!-- Element Heading -->
+    <div class="container">
+      <div class="card">
+        <div class="card-body">
+
+          <div class="standard-tab">
+            <ul class="nav rounded-lg mb-2 p-1 shadow-sm" id="affanTabs1" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="btn active" id="bootstrap-tab" data-bs-toggle="tab" data-bs-target="#bootstrap" type="button" role="tab" aria-controls="bootstrap" aria-selected="true">CHECKIN</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="btn" id="pwa-tab" data-bs-toggle="tab" data-bs-target="#pwa" type="button" role="tab" aria-controls="pwa" aria-selected="false">CHECKOUT</button>
+              </li>
+            </ul>
+            <div class="tab-content rounded-lg p-1 shadow-sm" id="affanTabs1Content">
+              <div class="tab-pane fade show active" id="bootstrap" role="tabpanel" aria-labelledby="bootstrap-tab">
+                <!-- Form -->
+                <!-- Element Heading -->
+                <div class="card">
+                  <div class="card-body">
+                    <!-- HTML Form -->
+
+                    <form id="afterhoursForm">
+
+                      <div class="form-group ">
+                        <label for="staffName" class="form-label" for="exampleInputnumber">Staff</label>
+                        <select  class="staffNames js-example-basic-single form-control input-lg" id="staffNames" name="staffName" placeholder="Type Staff name">
+                        </select>
+                      </div>
+
+
+                      <div class="form-group" id="hasVehicleCheckBox">
+                        <label class="form-label" for="exampleInputnumber">Staff has vehicle?</label>
+                        <div class="card-body">
+
+                          <div class="form-check">
+                            <input class="form-check-input" type="radio" name="staffHasVehicle" value="1">
+                            <label class="form-check-label" for="primaryRadio">Yes</label>
+                          </div>
+
+                          <div class="mb-2"></div>
+
+                          <div class="form-check">
+                            <input class="form-check-input form-check-success" type="radio"  name="staffHasVehicle" value="0" checked="">
+                            <label class="form-check-label" for="successRadio">No</label>
+                          </div>
+
+                        </div>
+
+                        <div class="form-group" id="vehicleRegNoContainer" style="display:none;">
+                          <label for="vehicleRegNo" class="form-label" for="exampleInputnumber">Vehicle Registration Number</label>
+                          <input class="form-control vehicleRegNo" id="vehicleRegNo" name="vehicleRegNo" placeholder="Enter vehicle registration number" required>
+                        </div>
+
+                      </div>
+
+
+
+                      <div class="form-group">
+                        <label for="organization" class="form-label" for="exampleInputnumber">Organization</label>
+                        <select  class="js-example-basic-single form-control input-lg" id="organization" name="organization" placeholder="Type organization">
+                        </select>
+                      </div>
+
+                      <!--            <div class="form-group">-->
+                      <!--              <label class="form-label" for="exampleInputnumber">Time In</label>-->
+                      <!--              <input class="form-control" id="timeIn" name="timeIn" placeholder="Enter time in" required>-->
+                      <!--            </div>-->
+
+                      <!--           <div class="form-group">-->
+                      <!--              <label class="form-label" for="exampleInputnumber">Time Out</label>-->
+                      <!--              <input class="form-control"  type="number" id="timeOut" required>-->
+                      <!--            </div>-->
+
+
+                      <button id="afterhoursFormSubmit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center" type="submit">
+                        <i class="bi bi-arrow-right-circle me-2"></i>CheckIn </a>
+                      </button>
+                    </form>
+
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="pwa" role="tabpanel" aria-labelledby="pwa-tab">
+                <div class="card-body">
+                  <div class="container">
+                    <div class="card">
+                      <div class="card-body">
+                        <form action="#" autocomplete="off">
+
+                          <div class="form-group">
+                            <select  style=" height: 100px !important; width: 100% !important; " class="js-example-basic-single form-control input-lg" id="AllStaffMOvement" name="AllStaffMOvement" placeholder="Type Staff Name">
+                            </select>
+                          </div>
+                         </form>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul class="list-group">
+                  </ul>
+                  <!-- Modal with the visitor card inside -->
+                  <div class="modal fade" id="StaffMovementModal" tabindex="-1" aria-labelledby="visitorModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title" id="visitorModalLabel">Staff check-out Information</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                          <div class="card timeline-card bg-info" id="visitorCard">
+                            <div class="card-body">
+                              <div class="d-flex justify-content-between align-items-center">
+                                <div class="timeline-text mb-2" id="StaffDetails">
+                                  <!-- Visitor details will be inserted here -->
+                                </div>
+                                <div class="timeline-icon mb-2">
+                                  <i class="bi bi-people-fill h1 mb-0"></i>
+                                </div>
+                              </div>
+<!--                              <div class="form-group">-->
+<!--                                <label class="form-label" for="exampleInputnumber">Enter Km Reading In</label>-->
+<!--                                <input class="form-control form-control-clicked" id="exampleInputnumber" type="number">-->
+<!--                              </div>-->
+                              <input id="StaffCICOId" type="hidden">
+                              <!-- <h6 id="vehiclePlate">Vehicle Number Plate: </h6> -->
+                              <div class="timeline-tags mr-5">
+                                <a class="btn m-1 btn-creative btn-success StaffCheckout" href="#">
+                                  <i class="bi bi-arrow-right-circle me-2"></i>Check-Out</a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Optional modal footer can go here -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- All JavaScript Files -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-timepicker/1.13.18/jquery.timepicker.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/select2.min.js"></script>
+  <script src="js/picker.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://common.olemiss.edu/_js/sweet-alert/sweet-alert.min.js"></script>
+  <script>
+  var input = document.getElementById('input');
+        var picker = new Picker(input, {
+          format: 'YYYY/MM/DD HH:mm',
+        });
+  </script>
+  <script>
+    // In your Javascript (external .js resource or <script> tag)
+    $(document).ready(function() {
+      $('.js-example-basic-single').select2({
+        allowClear: true
+      });
+
+      flatpickr("#timeIn", {
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: true
+       });
+
+    });
+
+    var input = document.getElementById('TimeIn');
+        var picker = new Picker(input, {
+          format: 'YYYY/MM/DD HH:mm',
+        });
+  </script>
+  <script src="js/slideToggle.min.js"></script>
+  <script src="js/internet-status.js"></script>
+  <script src="js/tiny-slider.js"></script>
+  <script src="js/venobox.min.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/rangeslider.min.js"></script>
+  <script src="js/vanilla-dataTables.min.js"></script>
+  <script src="js/index.js"></script>
+  <script src="js/imagesloaded.pkgd.min.js"></script>
+  <script src="js/isotope.pkgd.min.js"></script>
+  <script src="js/dark-rtl.js"></script>
+  <script src="js/active.js"></script>
+  <script src="js/pwa.js"></script>
+  <script src="js/afterhour.js"></script>
+</body>
+
+
+<!-- Mirrored from designing-world.com/affan-1.6.0/form-input.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 08 Aug 2023 12:11:14 GMT -->
+</html>
